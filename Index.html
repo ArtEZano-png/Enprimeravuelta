@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Rompe-Miedos ALPHA · Narrativas 2022 → 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#060d1f; --card:#0a1628; --card2:rgba(10,22,40,0.92);
+  --azul:#0F52BA; --azul-pale:#B0C4DE; --muted:rgba(176,196,222,0.55);
+  --blanco:#F9F8FF; --oro:#d4a843; --oro-c:#f0d68a;
+  --verde:#1D9E75; --rojo:#c8401d; --rojo-s:rgba(200,64,29,0.15);
+  --sep:rgba(176,196,222,0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--blanco);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 5% 10%,rgba(15,82,186,0.16) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 60% at 95% 85%,rgba(200,64,29,0.1) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 40% at 50% 50%,rgba(29,158,117,0.05) 0%,transparent 70%);
+  pointer-events:none;z-index:0}
+
+.app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:1.5rem 1rem 5rem}
+
+/* ══ HEADER ══ */
+.header{text-align:center;margin-bottom:1.8rem;animation:fadeDown .6s ease both}
+.marca{font-size:9px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--oro);margin-bottom:10px;opacity:.8}
+.logo{height:60px;width:auto;display:block;margin:0 auto 12px;filter:drop-shadow(0 0 16px rgba(212,168,67,.3))}
+.eyebrow{font-size:9px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--rojo);margin-bottom:8px}
+.h1{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,5.5vw,2.7rem);font-weight:900;line-height:1.05;margin-bottom:10px}
+.h1 em{font-style:italic;color:var(--oro)}
+.sub{font-size:.86rem;color:var(--muted);line-height:1.65;max-width:520px;margin:0 auto 1.4rem}
+
+/* ══ MÉTRICAS ══ */
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:1.6rem;animation:fadeUp .7s ease .1s both}
+.met{background:rgba(10,22,40,0.7);border:1px solid var(--sep);border-radius:10px;padding:10px 8px;text-align:center}
+.met-n{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--oro)}
+.met-l{font-size:8px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:1px;line-height:1.3}
+
+/* ══ INSTRUCCIÓN ══ */
+.instruccion{background:rgba(15,82,186,0.08);border:1px solid rgba(15,82,186,0.2);border-radius:12px;padding:14px 16px;margin-bottom:1.6rem;animation:fadeUp .7s ease .15s both}
+.instruccion p{font-size:12px;color:var(--azul-pale);line-height:1.7;text-align:center;font-style:italic}
+
+/* ══ SELECTOR MIEDOS ══ */
+.selector-wrap{margin-bottom:1.4rem;animation:fadeUp .7s ease .2s both}
+.selector-lbl{font-size:9px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--oro);margin-bottom:10px;text-align:center}
+.miedos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.miedo-btn{border:1px solid rgba(200,64,29,0.25);background:rgba(200,64,29,0.06);border-radius:10px;padding:8px 6px;cursor:pointer;transition:all .2s;text-align:center}
+.miedo-btn:hover{border-color:rgba(200,64,29,0.5);background:rgba(200,64,29,0.12)}
+.miedo-btn.activo{border-color:rgba(200,64,29,0.7);background:rgba(200,64,29,0.18);box-shadow:0 0 12px rgba(200,64,29,0.2)}
+.miedo-n{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#ff7a5a;margin-bottom:3px}
+.miedo-t{font-size:10px;font-weight:500;color:var(--blanco);line-height:1.3}
+
+/* ══ PANEL PRINCIPAL ══ */
+#panel{animation:fadeUp .4s ease both}
+
+/* CABECERA DEL MIEDO */
+.miedo-hero{background:linear-gradient(135deg,rgba(200,64,29,0.12),rgba(6,13,31,0.8));border:1px solid rgba(200,64,29,0.3);border-radius:16px;padding:18px 18px 16px;margin-bottom:12px}
+.mh-eyebrow{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#ff7a5a;margin-bottom:6px}
+.mh-titulo{font-family:'Playfair Display',serif;font-size:clamp(1.1rem,3.5vw,1.5rem);font-weight:900;color:var(--blanco);line-height:1.2;margin-bottom:8px}
+.mh-desc{font-size:12px;color:var(--muted);line-height:1.65}
+
+/* BLOQUES */
+.bloque{background:var(--card2);border:1px solid var(--sep);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.bloque-head{display:flex;align-items:center;gap:10px;padding:13px 15px;cursor:pointer;user-select:none}
+.bloque-head:hover{background:rgba(212,168,67,0.04)}
+.bloque-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.bloque-titulo{flex:1;font-size:12.5px;font-weight:600;color:var(--blanco);line-height:1.3}
+.bloque-chevron{font-size:14px;color:var(--muted);transition:transform .3s;flex-shrink:0}
+.bloque.open .bloque-chevron{transform:rotate(180deg);color:var(--oro)}
+.bloque-body{display:none;padding:0 15px 15px}
+.bloque.open .bloque-body{display:block;animation:slideDown .3s ease}
+
+/* RESUMEN EJECUTIVO */
+.re-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.re-card{border-radius:10px;padding:11px 12px}
+.re-card.impacto{background:rgba(200,64,29,0.08);border:1px solid rgba(200,64,29,0.2)}
+.re-card.etario{background:rgba(83,74,183,0.08);border:1px solid rgba(83,74,183,0.25)}
+.re-label{font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.re-label.r{color:#ff7a5a}
+.re-label.p{color:#9d97e8}
+.re-txt{font-size:11px;color:var(--azul-pale);line-height:1.6}
+
+/* FUNCIONÓ / NO FUNCIONÓ */
+.func-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.func-card{border-radius:10px;padding:11px 12px}
+.func-card.si{background:rgba(200,64,29,0.07);border:1px solid rgba(200,64,29,0.2)}
+.func-card.no{background:rgba(29,158,117,0.07);border:1px solid rgba(29,158,117,0.2)}
+.func-label{font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.func-label.si{color:#ff7a5a}
+.func-label.no{color:var(--verde)}
+.func-item{margin-bottom:7px;padding-bottom:7px;border-bottom:1px solid rgba(176,196,222,0.08)}
+.func-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.func-item-t{font-size:11.5px;font-weight:600;color:var(--blanco);margin-bottom:2px;line-height:1.3}
+.func-item-d{font-size:10.5px;color:var(--muted);line-height:1.55}
+
+/* 3 DIFERENCIAS */
+.dif-list{display:flex;flex-direction:column;gap:8px}
+.dif-item{border-radius:10px;padding:11px 13px;border-left:3px solid var(--oro);background:rgba(212,168,67,0.05)}
+.dif-n{font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--oro);margin-bottom:3px}
+.dif-t{font-size:12px;font-weight:600;color:var(--blanco);margin-bottom:3px}
+.dif-d{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* LOGROS */
+.logros-list{display:flex;flex-direction:column;gap:8px}
+.logro{border-radius:10px;padding:12px 13px;border-left:3px solid var(--verde);background:rgba(29,158,117,0.06)}
+.logro-n{font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--verde);margin-bottom:3px}
+.logro-t{font-size:12.5px;font-weight:600;color:var(--blanco);margin-bottom:4px;line-height:1.3}
+.logro-d{font-size:11px;color:var(--muted);line-height:1.6}
+
+/* CONCLUSIÓN 2026 */
+.concl{border-radius:12px;padding:14px 15px;background:rgba(29,158,117,0.07);border:1px solid rgba(29,158,117,0.2);margin-bottom:8px}
+.concl-label{font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--verde);margin-bottom:6px}
+.concl-txt{font-size:12px;color:var(--azul-pale);line-height:1.7}
+
+.factor{border-radius:12px;padding:14px 15px;background:rgba(212,168,67,0.07);border:1px solid rgba(212,168,67,0.25)}
+.factor-label{font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--oro);margin-bottom:6px}
+.factor-txt{font-size:12px;color:var(--azul-pale);line-height:1.7}
+.factor-num{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--oro);margin-bottom:4px}
+
+/* PLACEHOLDER */
+.placeholder{text-align:center;padding:3rem 2rem;color:var(--muted)}
+.placeholder-icon{font-size:40px;margin-bottom:12px}
+.placeholder-txt{font-size:13px;line-height:1.6}
+
+/* PIE */
+.footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:7px 20px;background:rgba(6,13,31,0.96);border-top:1px solid rgba(212,168,67,0.12);backdrop-filter:blur(10px);z-index:49}
+.footer p{font-size:9px;color:rgba(176,196,222,0.4);letter-spacing:.3px}
+
+/* ANIMACIONES */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="marca">El ArtEZano De La Política · Arsenal ALPHA</div>
+    <img class="logo" src="https://i.imgur.com/twSFmew.png" alt="ALPHA" onerror="this.style.display='none'">
+    <div class="eyebrow">Herramienta de conversación territorial 2026</div>
+    <h1 class="h1">Rompe<em>Miedos</em></h1>
+    <p class="sub">Las 15 narrativas del miedo usadas contra Petro en 2022. Análisis de quiénes cayeron, por qué, y cómo convertirlos en 2026.</p>
+  </div>
+
+  <!-- MÉTRICAS -->
+  <div class="metrics">
+    <div class="met"><div class="met-n">15</div><div class="met-l">Narrativas del miedo</div></div>
+    <div class="met"><div class="met-n">75</div><div class="met-l">Logros que desmienten</div></div>
+    <div class="met"><div class="met-n">2026</div><div class="met-l">Factor multiplicador</div></div>
+  </div>
+
+  <!-- INSTRUCCIÓN -->
+  <div class="instruccion">
+    <p>Selecciona uno de los 15 miedos. Cada uno despliega: quiénes fueron el blanco, por qué funcionó para unos y no para otros, los logros que lo desmientan, y la estrategia de conversión para el 2026.</p>
+  </div>
+
+  <!-- SELECTOR -->
+  <div class="selector-wrap">
+    <div class="selector-lbl">Selecciona el miedo a desmitificar</div>
+    <div class="miedos-grid" id="miedosGrid"></div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="panel">
+    <div class="placeholder">
+      <div class="placeholder-icon">⚔️</div>
+      <div class="placeholder-txt">Selecciona uno de los 15 miedos<br>para ver el análisis completo.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>© 2026 Esteban Zambrano · El ArtEZano De La Política · ALPHAS Consulting · CC BY-ND 4.0 · No modificar ni eliminar este aviso.</p>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════
+// BASE DE DATOS — 15 MIEDOS COMPLETOS
+// ══════════════════════════════════════════════════
+const MIEDOS = [
+{
+  id:1,
+  titulo:'«Colombia se volverá Venezuela»',
+  desc:'La narrativa más poderosa de 2022. Asoció a Petro con Chávez y Maduro aprovechando la crisis venezolana visible en las calles colombianas — migración, escasez, colapso — para instalar miedo visceral a un futuro de ruina.',
+
+  resumen: {
+    audiencias: 'Clases medias urbanas, microempresarios, profesionales y personas con algún ahorro o patrimonio. Colombianos con familiares venezolanos o que habían recibido migrantes en su entorno cotidiano. Adultos entre 35 y 65 años con algo que "perder".',
+    etarios: 'Mayor efectividad en adultos mayores de 45 años con patrimonio construido — casa, negocio, ahorro pensional. También en jóvenes con padres que vivían en estrato 3-4 y temían "bajar". Menor impacto en menores de 30 años sin patrimonio que perder.',
+  },
+
+  funciono: [
+    { titulo:'Clases medias con patrimonio', desc:'Quienes tenían casa, negocio o ahorros activaron el miedo a la pérdida concreta. La imagen venezolana era vivida, no abstracta.' },
+    { titulo:'Adultos mayores con pensión o ahorro', desc:'El miedo a que sus ahorros de toda una vida se evaporaran fue el más poderoso. "Siempre lo conocido" ganó sobre "el riesgo del cambio".' },
+    { titulo:'Zonas de frontera y recepción migrante', desc:'En ciudades como Cúcuta, Barranquilla y Bogotá con alta densidad de migrantes venezolanos, la narrativa tenía referencia visual cotidiana.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Jóvenes sin patrimonio', desc:'Sin casa, sin ahorro, sin pensión que proteger, el miedo a "perder lo que se tiene" era irrelevante. Su miedo era no tener futuro con el status quo.' },
+    { titulo:'Comunidades en pobreza histórica', desc:'Para quienes ya vivían en condiciones similares a las que el miedo prometía, la amenaza de "volverse Venezuela" no agregaba nada nuevo a su realidad.' },
+    { titulo:'Campesinos sin tierra y trabajadores informales', desc:'El sistema que el miedo prometía defender nunca los había incluido. No tenían nada que perder — y sí mucho que ganar con el cambio.' },
+  ],
+
+  diferencias: [
+    { titulo:'Patrimonio vs. exclusión', razon:'El miedo funciona cuando hay algo concreto que perder. Para quienes el sistema nunca les dio nada, el "riesgo" del cambio era preferible a la certeza de la exclusión.' },
+    { titulo:'Experiencia directa vs. narrativa mediática', razon:'Quienes tenían contacto real con migrantes venezolanos procesaban la narrativa con imágenes reales. Quienes no, la rechazaban como exageración política.' },
+    { titulo:'Confianza en instituciones vs. desconfianza histórica', razon:'Las clases medias con acceso al sistema — bancos, seguridad social, justicia — temían su colapso. Quienes siempre estuvieron fuera de ese sistema no tenían qué proteger en él.' },
+  ],
+
+  logros: [
+    { num:'Logro 30', titulo:'Crecimiento económico — no colapso', desc:'Colombia creció por encima del promedio regional. El PIB no colapsó. La economía de mercado funcionó sin intervención estatal que la destruyera.' },
+    { num:'Logro 31', titulo:'Reservas internacionales sólidas', desc:'El Banco de la República mantuvo reservas estables. No hubo crisis cambiaria como la venezolana ni hiperinflación que destruyera los ahorros.' },
+    { num:'Logro 32', titulo:'Reforma agraria con compra — cero expropiaciones', desc:'Más de 1 millón de hectáreas distribuidas a campesinos sin tierra, todas compradas o de baldíos del Estado. Ninguna finca privada fue expropiada.' },
+    { num:'Logro 37', titulo:'Banco de la República independiente', desc:'El Banco de la República mantuvo plena autonomía. La propuesta de "intervención" nunca se materializó en política pública real.' },
+    { num:'Logro 34', titulo:'Inversión extranjera directa sostenida', desc:'Los flujos de inversión extranjera continuaron positivos. La "fuga de capitales" fue narrativa de campaña, no realidad de gobierno.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Las clases medias con patrimonio que votaron por el miedo en 2022 son convertibles en 2026 con evidencia concreta: su casa sigue siendo suya, su ahorro existe, su negocio opera. La realidad desmintió la narrativa. La clave es presentar los logros como prueba verificable, no como propaganda.',
+    multiplicadores: 'Quienes resistieron el miedo — jóvenes, comunidades en pobreza, trabajadores informales — son el factor multiplicador 1:8. Cada uno que vivió los logros del Cambio puede testimoniarlos con credibilidad ante vecinos que dudaron. El testimonio personal desactiva el miedo más que cualquier discurso.',
+    factor: '1:8'
+  }
+},
+{
+  id:2,
+  titulo:'«Va a acabar la propiedad privada»',
+  desc:'Expropiaciones, quitar fincas, destruir empresas, eliminar pensiones privadas. Una exageración deliberada de propuestas de reforma tributaria y agraria que activó miedo primitivo a la pérdida material.',
+
+  resumen: {
+    audiencias: 'Propietarios de vivienda, microempresarios, ganaderos, agricultores con tierra propia, y cualquier persona con activos formales registrados. Fue especialmente efectiva en zonas rurales con alta concentración de propietarios medianos y en estratos 3 y 4 urbanos.',
+    etarios: 'Alta efectividad en personas de 40-70 años que habían construido patrimonio con esfuerzo de décadas. Menor impacto en menores de 35 años sin propiedad. En adultos mayores rurales fue devastadoramente efectivo.',
+  },
+
+  funciono: [
+    { titulo:'Propietarios rurales medianos', desc:'Quienes tenían entre 5 y 200 hectáreas temían ser el blanco de la reforma. La narrativa no distinguía entre grandes latifundistas y medianos propietarios.' },
+    { titulo:'Propietarios urbanos de clase media', desc:'El dueño del apartamento, del local comercial, del negocio familiar activó el miedo a la expropiación como amenaza existencial contra lo construido.' },
+    { titulo:'Afiliados a fondos privados de pensión', desc:'La reforma pensional fue presentada como "robo" de sus ahorros. El miedo a perder lo cotizado durante décadas fue paralizante.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Campesinos sin tierra', desc:'Para quien nunca tuvo tierra, el miedo a "perder la propiedad" era irrelevante. La reforma agraria era esperanza, no amenaza.' },
+    { titulo:'Trabajadores informales sin activos', desc:'Sin nada registrado a su nombre, el miedo a la "expropiación" no tenía dónde anclarse. Votaron por lo que podrían ganar, no por lo que nunca tuvieron.' },
+    { titulo:'Jóvenes universitarios y profesionales jóvenes', desc:'Sin patrimonio acumulado y con acceso a información, rechazaron la narrativa como manipulación política y verificaron las propuestas reales.' },
+  ],
+
+  diferencias: [
+    { titulo:'Propiedad real vs. propiedad aspiracional', razon:'Quien ya tenía propiedad temía perderla. Quien aspiraba a tenerla vio en el Cambio la oportunidad de acceder a lo que el status quo le negaba. Miedo vs. esperanza.' },
+    { titulo:'Comprensión de la propuesta real vs. narrativa amplificada', razon:'Quienes leyeron los programas de gobierno vieron que la reforma agraria hablaba de baldíos y compra, no de expropiación. Quienes consumieron solo medios tradicionales recibieron la versión del miedo.' },
+    { titulo:'Tamaño del patrimonio como amplificador del miedo', razon:'A mayor patrimonio, mayor fue el miedo. Los grandes propietarios financiaron la narrativa. Los medianos la creyeron. Los pequeños y sin tierra la ignoraron.' },
+  ],
+
+  logros: [
+    { num:'Logro 32', titulo:'1 millón de hectáreas — compra, no expropiación', desc:'La reforma agraria distribuyó tierra comprando o usando baldíos del Estado. Ninguna finca privada fue expropiada por decreto.' },
+    { num:'Logro 35', titulo:'Marco constitucional de propiedad intacto', desc:'La Constitución de 1991 garantiza la propiedad privada. No hubo reforma alguna que la vulnerara. La Corte Constitucional funcionó con plena independencia.' },
+    { num:'Logro 11', titulo:'Reforma pensional — más cobertura, fondos privados activos', desc:'Los fondos privados de pensión no fueron estatizados. El sistema complementario mantiene el pilar de ahorro individual para ingresos altos.' },
+    { num:'Logro 30', titulo:'Sector privado activo — ninguna estatización', desc:'Las empresas privadas siguieron operando, invirtiendo y contratando. Ninguna empresa del sector real fue intervenida o estatizada.' },
+    { num:'Logro 36', titulo:'Propiedad intelectual fortalecida', desc:'Se fortaleció la protección de la propiedad intelectual para creadores colombianos. Todo lo contrario a "quitar" derechos de propiedad.' },
+  ],
+
+  conclusion: {
+    convertibles: 'El propietario mediano que votó por miedo en 2022 puede ser convertido en 2026 con una sola pregunta: "¿Le quitaron algo?" La realidad es el mejor argumento. Cuatro años después, sus propiedades existen, sus ahorros también. La conversación empieza por reconocer el miedo como legítimo y luego confrontarlo con evidencia.',
+    multiplicadores: 'Los campesinos que recibieron tierra, los trabajadores informales protegidos y los jóvenes que accedieron a servicios son multiplicadores 1:6. Su testimonio concreto — "yo recibí X, no me quitaron nada" — desactiva el miedo en quienes aún dudan.',
+    factor: '1:6'
+  }
+},
+{
+  id:3,
+  titulo:'«Va a destruir Ecopetrol y el petróleo»',
+  desc:'La propuesta de transición energética fue presentada como suicidio económico. Se explotó la dependencia colombiana de los hidrocarburos para instalar el miedo a la quiebra fiscal y el desempleo masivo.',
+
+  resumen: {
+    audiencias: 'Trabajadores del sector petrolero, regiones con economías dependientes de regalías, gremios empresariales del sector energético, municipios productores. También clases medias que asociaban petróleo con estabilidad macroeconómica del país.',
+    etarios: 'Trabajadores de 35-55 años en el sector petrolero con alta especialización y miedo a la reconversión laboral. Adultos mayores en municipios productores que vivieron el boom del petróleo. Jóvenes con menos anclaje al sector fueron más receptivos a la transición.',
+  },
+
+  funciono: [
+    { titulo:'Trabajadores directos del sector petrolero', desc:'Para quien dependía directamente del petróleo para su sustento, la narrativa de "destrucción" tocaba el nervio de la supervivencia familiar.' },
+    { titulo:'Municipios productores con alta dependencia de regalías', desc:'Alcaldes y comunidades de municipios cuya inversión pública dependía casi exclusivamente de regalías petroleras vieron la transición como amenaza existencial.' },
+    { titulo:'Gremios y accionistas del sector energético', desc:'Los intereses económicos del sector financiaron y amplificaron la narrativa. El miedo económico tenía detrás un interés organizado.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Jóvenes y comunidades afectadas por externalidades', desc:'Quienes vivían cerca de zonas de extracción con contaminación, daño ambiental y conflictos sociales vieron la transición como oportunidad, no amenaza.' },
+    { titulo:'Activistas ambientales y comunidades étnicas', desc:'Para quienes el petróleo había significado desplazamiento, contaminación y violencia, su "destrucción" era una promesa, no una amenaza.' },
+    { titulo:'Sectores de energías renovables en crecimiento', desc:'Los empresarios y trabajadores de solar, eólica e hidroeléctrica vieron en la transición un mercado enorme. El cambio era su oportunidad.' },
+  ],
+
+  diferencias: [
+    { titulo:'Dependencia directa vs. impacto indirecto', razon:'Quien dependía directamente del sector (empleo, regalías) procesó el miedo con intensidad máxima. Quien dependía indirectamente lo rechazó como exageración.' },
+    { titulo:'Narrativa de pérdida inmediata vs. visión de largo plazo', razon:'La transición energética es un proceso de décadas. Los que pensaban en el corto plazo vieron destrucción. Los que pensaban en el largo plazo vieron transformación inevitable.' },
+    { titulo:'Información técnica vs. narrativa emocional', razon:'Quienes accedieron a información técnica sobre la transición gradual rechazaron el miedo. Quienes recibieron solo los titulares de miedo no tenían cómo diferenciarlo.' },
+  ],
+
+  logros: [
+    { num:'Logro 38', titulo:'Ecopetrol sigue siendo la empresa más grande de Colombia', desc:'Ecopetrol no fue destruida ni liquidada. Siguió operando, pagando dividendos y siendo la principal empresa del país por capitalización bursátil.' },
+    { num:'Logro 39', titulo:'Transición gradual — no cierre abrupto', desc:'Se expandió energía solar, eólica e hidroeléctrica mientras Colombia continuó produciendo petróleo. No hubo cierre de pozos por decreto.' },
+    { num:'Logro 40', titulo:'Nuevos empleos en energías renovables', desc:'La inversión en energías limpias generó empleos formales en regiones que antes dependían exclusivamente de la minería extractiva.' },
+    { num:'Logro 41', titulo:'Regalías con mayor equidad regional', desc:'Los municipios productores y las regiones vulnerables recibieron regalías con criterios de mayor equidad territorial.' },
+    { num:'Logro 24', titulo:'Colombia líder climático — mercados de carbono', desc:'Colombia ganó acceso a financiación internacional verde y mercados de carbono. La transición abrió fuentes de ingresos nuevas para el país.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Los trabajadores del sector petrolero que votaron por miedo son convertibles si la conversación se ancla en su realidad concreta: "¿Le quitaron su empleo?" No. "¿Cerró el pozo donde trabaja?" No. La transición es gradual y ellos lo vivieron. El argumento más poderoso es su propia experiencia.',
+    multiplicadores: 'Las comunidades afectadas por el extractivismo — ambientalistas, comunidades étnicas, jóvenes de zonas de conflicto petrolero — son multiplicadores 1:5 con alta credibilidad. Su testimonio del impacto ambiental y social del petróleo contrasta con la narrativa del "suicidio económico".',
+    factor: '1:5'
+  }
+},
+{
+  id:4,
+  titulo:'«Su pasado en el M-19 lo hace peligroso»',
+  desc:'Se revivió sistemáticamente la militancia juvenil de Petro para instalar miedo a la radicalización y la violencia política. Imágenes del conflicto armado mezcladas con el candidato.',
+
+  resumen: {
+    audiencias: 'Víctimas del conflicto armado con actores de izquierda, militares y familias de Fuerzas Militares, sectores conservadores rurales, generaciones que vivieron la violencia de los años 80-90. También clases medias con narrativa anticomunista instalada.',
+    etarios: 'Altísima efectividad en mayores de 50 años que vivieron el auge del M-19, el Bogotazo de los 80 y la violencia guerrillera. Nula o negativa en menores de 35 años que no tienen memoria viva de ese período.',
+  },
+
+  funciono: [
+    { titulo:'Generaciones con memoria del conflicto armado', desc:'Quienes vivieron la violencia guerrillera con imágenes concretas procesaron el pasado de Petro como señal de peligro real, no como historia superada.' },
+    { titulo:'Familias de militares y policías', desc:'El antecedente guerrillero activó desconfianza institucional profunda en familias vinculadas a la Fuerza Pública, donde el M-19 era sinónimo de enemigo.' },
+    { titulo:'Sectores conservadores con anticomunismo arraigado', desc:'El anticomunismo como marco ideológico preexistente hacía que cualquier vínculo con guerrilla confirmara el miedo latente.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Jóvenes sin memoria del conflicto', desc:'Para quienes el M-19 era historia de libro de texto, el pasado de Petro no generaba miedo visceral. Lo evaluaban como dato histórico, no como amenaza presente.' },
+    { titulo:'Comunidades víctimas del Estado', desc:'Para quienes sufrieron más la violencia estatal y paramilitar que la guerrillera, el pasado M-19 no era la amenaza central. Muchos veían en Petro a alguien que los entendía.' },
+    { titulo:'Sectores progresistas urbanos', desc:'La reinterpretación del pasado político — Mandela, Lula, exguerrilleros en democracias exitosas — desactivó la narrativa con marcos de referencia alternativos.' },
+  ],
+
+  diferencias: [
+    { titulo:'Memoria viva vs. historia mediada', razon:'El miedo fue directamente proporcional a la memoria personal del conflicto. Quienes lo vivieron en carne propia lo temieron. Quienes lo conocen solo por libros o relatos lo analizaron, no lo sintieron.' },
+    { titulo:'Victimario del Estado vs. victimario de la guerrilla', razon:'La audiencia de quienes sufrieron más del Estado o los paramilitares que de la guerrilla rechazó la narrativa. Sus miedos tenían otros rostros.' },
+    { titulo:'Lectura del cambio personal vs. esencialismo del pasado', razon:'Quienes podían imaginar la transformación personal — "la persona que fue a los 17 no es la que gobierna hoy" — desactivaron el miedo. Quienes no podían, lo mantuvieron activo.' },
+  ],
+
+  logros: [
+    { num:'Logro 42', titulo:'Paz Total — diálogo, no más guerra', desc:'En lugar de más violencia, el gobierno abrió diálogos simultáneos con todos los grupos armados. Exactamente lo opuesto a lo que el miedo prometía.' },
+    { num:'Logro 43', titulo:'Instituciones democráticas respetadas', desc:'El gobierno no cerró el Congreso, no atacó la Corte, no intervino la Fiscalía. Las instituciones funcionaron con plena normalidad durante cuatro años.' },
+    { num:'Logro 08', titulo:'Fuerza pública con presupuesto y dignidad', desc:'El presupuesto de defensa se mantuvo. La carrera militar fue dignificada. No hubo debilitamiento institucional de las Fuerzas Militares.' },
+    { num:'Logro 44', titulo:'Libertad de prensa garantizada', desc:'Medios críticos operaron sin restricciones. Ningún periodista fue encarcelado. La pluralidad de voces se mantuvo intacta.' },
+    { num:'Logro 45', titulo:'Protección a líderes sociales', desc:'Se crearon mecanismos de protección para líderes sociales amenazados — lo opuesto a un gobierno que convive cómodamente con actores armados.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Las generaciones mayores que votaron por miedo al pasado son difíciles de convertir pero posibles de neutralizar. La estrategia no es defender el pasado de Petro sino presentar la realidad de su gobierno: cuatro años sin golpe de Estado, sin persecución, sin guerrilla en el poder. Los hechos son el argumento.',
+    multiplicadores: 'Los jóvenes sin memoria del conflicto — multiplicadores naturales 1:7 — son la clave para llegar a adultos mayores con miedo. El hijo o nieto que explica con calma "abuelito, mira lo que pasó realmente" tiene más credibilidad que cualquier publicista.',
+    factor: '1:7'
+  }
+},
+{
+  id:5,
+  titulo:'«Va a hacer una Asamblea Constituyente»',
+  desc:'Opositores construyeron el miedo a una reelección encubierta vía constituyente que concentraría el poder y eliminaría los frenos institucionales al ejecutivo.',
+
+  resumen: {
+    audiencias: 'Clases medias con conciencia institucional, abogados y profesionales del derecho, políticos de oposición y sus bases, medios de comunicación y columnistas, sectores empresariales con interés en predictibilidad jurídica.',
+    etarios: 'Mayor efectividad en adultos de 40-65 años con alta exposición a medios tradicionales. Menor impacto en jóvenes con más escepticismo hacia el sistema político en general.',
+  },
+
+  funciono: [
+    { titulo:'Clase política de oposición y sus bases', desc:'Para los partidos opositores, la narrativa de constituyente era el argumento perfecto para movilizar a sus bases con miedo a la concentración de poder.' },
+    { titulo:'Sectores con interés en estabilidad jurídica', desc:'Empresarios, abogados y jueces que necesitan predictibilidad jurídica temían cambios constitucionales que alteraran las reglas del juego económico y legal.' },
+    { titulo:'Colombianos con referencias del "chavismo constituyente"', desc:'Venezuela y Ecuador habían usado constituyentes para perpetuar gobiernos. El paralelo —aunque incorrecto— activó el miedo en quienes conocían esos casos.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Sectores excluidos del contrato social vigente', desc:'Para quienes la Constitución del 91 nunca fue efectiva en su vida cotidiana, el miedo a cambiarla era irrelevante. No tenían qué perder en el sistema vigente.' },
+    { titulo:'Movimientos sociales y organizaciones de base', desc:'Muchos movimientos sociales querían precisamente cambios constitucionales para incluir derechos no reconocidos. La constituyente no les generaba miedo.' },
+    { titulo:'Jóvenes con desconfianza en la política institucional', desc:'Para quienes ya desconfiaban del sistema político en general, el miedo a que "cambiara" no tenía potencia. Su escepticismo igualaba a todos los actores.' },
+  ],
+
+  diferencias: [
+    { titulo:'Inclusión vs. exclusión del contrato constitucional', razon:'Quienes estaban dentro del sistema protegido por la Constitución temían perderlo. Quienes estaban fuera de él — excluidos de sus beneficios reales — no tenían nada que perder.' },
+    { titulo:'Referencia venezolana vs. ausencia de referencia', razon:'El miedo funcionó donde había conocimiento del proceso venezolano o ecuatoriano. Donde no había ese referente, la narrativa sonaba abstracta.' },
+    { titulo:'Confianza en las instituciones vs. desconfianza histórica', razon:'Paradójicamente, quienes más confiaban en las instituciones las temían más cambiadas. Quienes desconfiaban históricamente las veían como sistema a reformar.' },
+  ],
+
+  logros: [
+    { num:'Logro 43', titulo:'Constitución del 91 intacta — ninguna constituyente', desc:'No se convocó asamblea constituyente. La Constitución de 1991 siguió vigente. El miedo fue narrativa, no política.' },
+    { num:'Logro 44', titulo:'Pesos y contrapesos funcionando', desc:'El Congreso rechazó proyectos del gobierno. La Corte tumbó artículos. La Contraloría controló. El sistema de frenos funcionó exactamente como debe.' },
+    { num:'Logro 45', titulo:'Elecciones regionales libres y transparentes', desc:'Las elecciones de 2023 se realizaron sin intervención gubernamental. La oposición ganó importantes gobernaciones y alcaldías.' },
+    { num:'Logro 09', titulo:'Reformas tramitadas por vía legislativa', desc:'Todas las reformas del gobierno se tramitaron en el Congreso con debate democrático. Ninguna fue impuesta por estado de excepción o decreto.' },
+    { num:'Logro 10', titulo:'Mandato de cuatro años sin reelección', desc:'Petro gobernó los cuatro años constitucionales sin intentar mecanismo alguno de extensión del poder. El reloj institucional funcionó.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Los sectores medios con conciencia institucional que votaron por miedo son los más fáciles de convertir: la realidad les dio la respuesta. Cuatro años después, la Constitución está intacta, hubo elecciones libres y el gobierno termina su período. El argumento se construye solo.',
+    multiplicadores: 'Los movimientos sociales y organizaciones de base que nunca tuvieron miedo a la constituyente son multiplicadores 1:4 en sus comunidades. Su testimonio de que el sistema funcionó — o de por qué igual necesita cambios — ancla la conversación en lo concreto.',
+    factor: '1:4'
+  }
+},
+{
+  id:6,
+  titulo:'«La bolsa y el dólar se dispararán»',
+  desc:'Cada oscilación del dólar durante la campaña fue atribuida mediáticamente a Petro. El miedo económico cotidiano fue instrumentalizado en tiempo real para instalar asociación pavloviana: Petro = crisis.',
+
+  resumen: {
+    audiencias: 'Importadores y comerciantes con exposición cambiaria, ahorradores en dólares, profesionales de clase media con préstamos en moneda extranjera, inversionistas pequeños en bolsa, y colombianos con familiar o trabajo en el exterior.',
+    etarios: 'Alta efectividad en adultos 35-60 con algún ahorro o exposición financiera. En jóvenes sin ahorro ni deuda el argumento era abstracto. En mayores con pensión en pesos el impacto era indirecto.',
+  },
+
+  funciono: [
+    { titulo:'Importadores y negocios con costos en dólares', desc:'Para quien compraba insumos en dólares, la devaluación era pérdida directa de margen. El miedo tenía base económica real en su operación.' },
+    { titulo:'Ahorradores con dólares o fondos de inversión', desc:'Quienes tenían ahorros dolarizados o en portafolios que se mueven con el tipo de cambio procesaron el miedo con ansiedad financiera concreta.' },
+    { titulo:'Medios económicos con acceso a mercados financieros', desc:'La cobertura de Bloomberg, Reuters y medios especializados amplificó cada movimiento del dólar como "señal de mercado" sobre Petro, creando un bucle de retroalimentación.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Exportadores y sectores con ingresos en dólares', desc:'Para quien vendía al exterior, un dólar más alto era ganancia, no pérdida. El miedo era irrelevante o contrario a sus intereses.' },
+    { titulo:'Colombianos con familiares enviando remesas', desc:'Las remesas valían más en pesos con dólar alto. El miedo cambiario era en realidad una noticia buena para millones de familias receptoras.' },
+    { titulo:'Clases populares sin ahorro ni deuda en dólares', desc:'Sin exposición cambiaria, el movimiento del dólar era abstracto. Su economía cotidiana se medía en pesos y precios locales.' },
+  ],
+
+  diferencias: [
+    { titulo:'Exposición cambiaria directa vs. economía en pesos', razon:'El miedo fue proporcional a la exposición real al tipo de cambio. Quienes vivían en pesos y compraban en pesos eran inmunes a la narrativa.' },
+    { titulo:'Consumidor de medios financieros vs. medios populares', razon:'La narrativa del dólar vivió en medios económicos especializados. Quienes no los consumían no recibían el miedo en tiempo real.' },
+    { titulo:'Ganadores vs. perdedores de la devaluación', razon:'El dólar alto tiene ganadores y perdedores. Los ganadores (exportadores, receptores de remesas) rechazaron el miedo como incongruente con su realidad.' },
+  ],
+
+  logros: [
+    { num:'Logro 37', titulo:'Banco de la República independiente — tasas libres', desc:'El Banco de la República fijó tasas con plena autonomía. No hubo intervención gubernamental en la política monetaria.' },
+    { num:'Logro 30', titulo:'Colombia creció — no recesión', desc:'Colombia no entró en recesión. El crecimiento económico se mantuvo positivo. La "crisis" que prometía la narrativa no llegó.' },
+    { num:'Logro 31', titulo:'Sistema financiero estable', desc:'Los bancos operaron con normalidad. No hubo corrida bancaria ni crisis de liquidez. Los ahorros permanecieron seguros.' },
+    { num:'Logro 34', titulo:'BVC operando — sin intervención', desc:'La Bolsa de Valores de Colombia siguió operando con normalidad. Ninguna empresa fue deslistada por orden gubernamental.' },
+    { num:'Logro 36', titulo:'Política fiscal responsable', desc:'El gobierno mantuvo compromisos con calificadoras internacionales. No se disparó el gasto de forma irresponsable ni se imprimió dinero.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Los importadores y ahorradores que votaron por miedo cambiario son convertibles con datos: el sistema financiero funcionó, sus ahorros existen, sus bancos abrieron. La clave es separar lo global (dólar mundial) de lo local (gestión colombiana). Muchos ya lo entendieron solos.',
+    multiplicadores: 'Exportadores, receptores de remesas y trabajadores del sector turismo — que se beneficiaron del tipo de cambio — son multiplicadores 1:3 con un argumento poderoso: "Para mí el dólar alto fue una ventaja, no un desastre".',
+    factor: '1:3'
+  }
+},
+{
+  id:7,
+  titulo:'«Va a destruir el sistema de pensiones»',
+  desc:'La reforma pensional fue presentada como desaparición del ahorro privado, robo de lo cotizado y fin del sistema. El más efectivo de todos los miedos en adultos mayores.',
+
+  resumen: {
+    audiencias: 'Afiliados a fondos privados de pensión (Porvenir, Protección, Colfondos, Old Mutual), trabajadores próximos a pensionarse, adultos mayores ya pensionados, y sectores medios con expectativa de pensión futura.',
+    etarios: 'El de mayor efectividad en personas de 45-70 años. Para quienes habían cotizado toda su vida y veían la pensión como el fruto de décadas de trabajo, fue el miedo más visceral. En menores de 35 años con baja tasa de cotización fue irrelevante o esperanzador.',
+  },
+
+  funciono: [
+    { titulo:'Afiliados con saldos significativos en fondos privados', desc:'Quienes habían acumulado saldos considerables en fondos privados temían que su dinero fuera transferido a Colpensiones contra su voluntad.' },
+    { titulo:'Trabajadores a pocos años de pensionarse', desc:'Para quien estaba a 3-5 años de cumplir los requisitos, cualquier cambio en las reglas era una amenaza existencial a años de planificación.' },
+    { titulo:'Gremio de fondos de pensión y su comunicación', desc:'Los fondos privados de pensión tenían interés directo en combatir la reforma. Financiaron y amplificaron la narrativa del "robo" con comunicación directa a sus afiliados.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Trabajadores informales nunca cotizantes', desc:'Para quien nunca pudo cotizar regularmente —la mayoría de los colombianos— la reforma pensional era una promesa de protección en la vejez, no una amenaza.' },
+    { titulo:'Mujeres sin historia laboral formal', desc:'La reforma reconoció por primera vez el trabajo de cuidado no remunerado. Para millones de mujeres que nunca iban a pensionarse, el cambio era esperanza.' },
+    { titulo:'Campesinos y trabajadores agrícolas', desc:'El sistema pensional tradicional los excluía estructuralmente. El pilar solidario de la reforma era la primera vez que el Estado los incluía.' },
+  ],
+
+  diferencias: [
+    { titulo:'Incluidos vs. excluidos del sistema contributivo', razon:'El miedo fue máximo en quienes estaban dentro del sistema (cotizantes activos con saldo). Para los excluidos del sistema, la reforma era inclusión, no amenaza.' },
+    { titulo:'Corto plazo vs. largo plazo de la reforma', razon:'La reforma tiene impactos de largo plazo complejos. Quienes solo vieron el titular "van a tocar sus ahorros" no procesaron que el cambio era gradual y protegido.' },
+    { titulo:'Comunicación directa de fondos privados vs. información pública', razon:'Los fondos enviaron comunicados directos a sus afiliados con el "riesgo" para sus ahorros. El gobierno no tuvo respuesta comunicacional de igual calibre en ese momento.' },
+  ],
+
+  logros: [
+    { num:'Logro 11', titulo:'Reforma aprobada — fondos privados activos', desc:'La reforma pensional existe. Los fondos privados no fueron estatizados. El pilar complementario para altos ingresos se mantiene.' },
+    { num:'Logro 12', titulo:'Colombia Mayor fortalecido', desc:'El subsidio a adultos mayores en pobreza se amplió. Más ancianos reciben apoyo mensual — los que el sistema anterior dejaba completamente desprotegidos.' },
+    { num:'Logro 13', titulo:'Pilares complementarios — sistema mixto', desc:'La reforma crea sistema mixto: solidario para los más vulnerables, semicontributivo para ingresos medios, y ahorro individual preservado para altos ingresos.' },
+    { num:'Logro 14', titulo:'Reconocimiento del trabajo de cuidado', desc:'Por primera vez en la historia, el trabajo doméstico no remunerado de millones de mujeres cuenta para acceder al sistema pensional.' },
+    { num:'Logro 22', titulo:'Subsidios directos para vejez vulnerable', desc:'Las familias más pobres con adultos mayores recibieron transferencias directas — complementando la reforma con protección inmediata.' },
+  ],
+
+  conclusion: {
+    convertibles: 'El afiliado a fondo privado que votó por miedo puede ser convertido con una pregunta: "¿Dónde está su plata hoy?" En su fondo, intacta. La narrativa del "robo" no ocurrió. Muchos ya lo saben. La conversación debe reconocer primero que el miedo era legítimo y luego mostrar la realidad.',
+    multiplicadores: 'Los beneficiarios del pilar solidario — mujeres, campesinos, informales que accedieron por primera vez a protección pensional — son multiplicadores 1:9. Son el testimonio más poderoso: "Yo nunca iba a pensionarme. Ahora tengo algo". Ese contraste desmonta el miedo en los que lo sintieron.',
+    factor: '1:9'
+  }
+},
+{
+  id:8,
+  titulo:'«Va a destruir el sistema de salud»',
+  desc:'La reforma a la salud fue presentada como estatización total, fin de las clínicas privadas y colapso del sistema de atención. Activó miedo a quedarse sin médico.',
+
+  resumen: {
+    audiencias: 'Afiliados a EPS prepagadas y medicina prepagada, trabajadores del sector salud (médicos, enfermeros, empleados de clínicas), accionistas y propietarios de IPS privadas, y clases medias con acceso a salud privada.',
+    etarios: 'Alta efectividad en adultos de 40-65 años con uso frecuente del sistema de salud y experiencia con la calidad diferenciada entre salud pública y privada. Menor impacto en jóvenes con menos enfermedades crónicas y en poblaciones sin acceso real a salud privada.',
+  },
+
+  funciono: [
+    { titulo:'Usuarios de medicina prepagada', desc:'Para quien pagaba plan complementario por calidad superior de atención, la narrativa de estatización amenazaba directamente el acceso diferenciado que valoran.' },
+    { titulo:'Médicos y profesionales de salud en sector privado', desc:'Los médicos con consultorios y empleados de clínicas privadas temían la pérdida de sus empleos o la reducción de sus ingresos por estatización.' },
+    { titulo:'Propietarios e inversionistas de IPS privadas', desc:'Los dueños de clínicas y centros médicos privados financiaron la narrativa de resistencia a la reforma con interés económico directo.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Usuarios de EPS del régimen subsidiado', desc:'Para quienes accedían a salud pública con múltiples barreras — trámites, esperas, negación de servicios — la reforma prometía mejora, no pérdida.' },
+    { titulo:'Comunidades rurales sin acceso real a salud', desc:'En municipios sin hospital, sin médico, sin EPS funcionando, la narrativa de "destruir la salud" era absurda. El sistema que prometían proteger nunca llegó a ellos.' },
+    { titulo:'Trabajadores de salud del sector público', desc:'Los médicos rurales, los trabajadores de hospitales públicos y el personal del sector subsidiado vieron en la reforma una mejora de sus condiciones, no una amenaza.' },
+  ],
+
+  diferencias: [
+    { titulo:'Acceso a salud diferenciada vs. exclusión del sistema', razon:'El miedo fue proporcional al acceso previo al sistema privado. Quienes no tenían acceso real no tenían nada que perder — y sí mucho que ganar.' },
+    { titulo:'Interés económico vs. necesidad de atención', razon:'Los propietarios de IPS procesaron la reforma como amenaza a su negocio. Los pacientes del régimen subsidiado la procesaron como esperanza de atención.' },
+    { titulo:'Sistema urbano vs. sistema rural', desc:'La reforma apuntaba especialmente a cerrar la brecha urbano-rural en salud. En zonas rurales con cobertura deficiente, el cambio era bienvenido.' },
+  ],
+
+  logros: [
+    { num:'Logro 15', titulo:'Atención primaria fortalecida', desc:'Los centros de atención primaria en salud se expandieron — especialmente en municipios que no tenían cobertura real. El enfoque preventivo avanzó.' },
+    { num:'Logro 16', titulo:'Clínicas privadas operando — ninguna estatización', desc:'Ninguna clínica privada fue estatizada. La red privada de salud continuó operando con sus pacientes.' },
+    { num:'Logro 17', titulo:'Acceso a medicamentos de alto costo', desc:'La compra centralizada de medicamentos permitió precios más bajos y mayor acceso para pacientes con enfermedades crónicas de alto costo.' },
+    { num:'Logro 18', titulo:'Red hospitalaria pública fortalecida', desc:'Los hospitales públicos recibieron inversión adicional para mejorar capacidad de atención, reduciendo la brecha con el sector privado.' },
+    { num:'Logro 15', titulo:'Cobertura en zonas sin acceso previo', desc:'Municipios que nunca tuvieron punto de atención médica básica recibieron infraestructura y personal en el marco de la reforma.' },
+  ],
+
+  conclusion: {
+    convertibles: 'El usuario de medicina prepagada que votó por miedo puede ser convertido mostrando que su plan existe, su clínica existe, su médico existe. La conversación debe empezar reconociendo que el miedo era comprensible y luego anclar en la realidad verificable de su experiencia de salud en 2024-2025.',
+    multiplicadores: 'Las comunidades rurales y los usuarios del régimen subsidiado que vieron mejoras concretas son multiplicadores 1:6. Su testimonio de acceso donde antes no había nada contrasta poderosamente con la narrativa de destrucción.',
+    factor: '1:6'
+  }
+},
+{
+  id:9,
+  titulo:'«Aumentará los impuestos a todos»',
+  desc:'La reforma tributaria fue presentada como una carga insoportable para toda la población. El miedo ocultó que los cambios se concentraban en los tramos más altos de ingreso y patrimonio.',
+
+  resumen: {
+    audiencias: 'Empresarios pequeños y medianos, asalariados de clase media, profesionales independientes y comerciantes. La narrativa funcionó especialmente bien donde había confusión entre impuesto a grandes patrimonios e impuesto general.',
+    etarios: 'Mayor efectividad en adultos de 35-55 años con ingreso formal y algo de patrimonio construido. Menor impacto en jóvenes sin ingreso formal ni patrimonio y en personas en economía informal.',
+  },
+
+  funciono: [
+    { titulo:'Microempresarios y comerciantes con confusión sobre los tramos', desc:'La comunicación de la reforma no fue clara sobre los umbrales. Muchos microempresarios creyeron equivocadamente que les subirían los impuestos.' },
+    { titulo:'Profesionales independientes con ingresos medios-altos', desc:'Quienes ganaban entre 5 y 15 millones mensuales temían estar en el rango afectado. La incertidumbre fue más poderosa que la realidad de los tramos.' },
+    { titulo:'Gremios empresariales con interés en la narrativa', desc:'La ANDI y otros gremios amplificaron el miedo tributario más allá de lo que la reforma establecía, mezclando impactos sectoriales con impactos generales.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Trabajadores en economía informal sin declaración de renta', desc:'Quienes nunca habían declarado renta ni tenían patrimonio registrado no procesaron el miedo como relevante para su situación concreta.' },
+    { titulo:'Asalariados con ingresos por debajo de 10 millones mensuales', desc:'La reforma no los afectaba directamente. Quienes tenían acceso a información técnica lo verificaron y rechazaron la narrativa.' },
+    { titulo:'Comunidades beneficiarias de la inversión social financiada', desc:'Para quienes recibían salud, educación o subsidios financiados con la reforma, la conversación era completamente diferente: más impuestos a los ricos = más servicios para ellos.' },
+  ],
+
+  diferencias: [
+    { titulo:'Confusión de tramos vs. información clara', razon:'El miedo funcionó donde había confusión sobre a quién aplicaban realmente los cambios. La claridad sobre los umbrales reales lo desactivaba.' },
+    { titulo:'Pagador de impuestos vs. receptor de gasto público', razon:'Quienes se identificaban principalmente como pagadores de impuestos lo vieron como amenaza. Quienes se identificaban como receptores de gasto público lo vieron como oportunidad.' },
+    { titulo:'Interés gremial organizado vs. ciudadano desorganizado', razon:'Los gremios empresariales tenían comunicación organizada, abogados tributaristas y medios propios para amplificar el miedo. El ciudadano promedio no tenía cómo verificar independientemente.' },
+  ],
+
+  logros: [
+    { num:'Logro 33', titulo:'Reforma progresiva — 90% sin cambio', desc:'El 90% de los colombianos no experimentó cambio en su carga tributaria. Los aumentos se concentraron en patrimonios superiores a 3.000 millones de pesos.' },
+    { num:'Logro 34', titulo:'Impuesto al carbono — industria, no familias', desc:'El impuesto ambiental aplica a industrias contaminantes, no a los hogares colombianos. Es coherente con el principio "quien contamina, paga".' },
+    { num:'Logro 35', titulo:'IVA de canasta básica sin cambios', desc:'No se aumentó el IVA a productos de primera necesidad. Los alimentos básicos conservaron su tarifa diferenciada de protección.' },
+    { num:'Logro 30', titulo:'Mayor recaudo sin más carga para clase media', desc:'El recaudo aumentó gracias a mayor progresividad y eliminación de exenciones a grandes empresas, no por gravar a la clase media.' },
+    { num:'Logro 36', titulo:'Eliminación de beneficios a sectores privilegiados', desc:'Se eliminaron exenciones tributarias que favorecían a grandes fortunas y conglomerados. Más equidad fiscal sin más carga para pequeños y medianos.' },
+  ],
+
+  conclusion: {
+    convertibles: 'El microempresario o asalariado que votó por miedo tributario puede ser convertido con una sola pregunta: "¿Pagó más impuestos este año?" La mayoría descubrirá que no. La confusión generada por la narrativa se resuelve con la experiencia directa de su declaración de renta o su recibo de nómina.',
+    multiplicadores: 'Los beneficiarios de la inversión social financiada con la reforma — acceso a salud, educación, subsidios — son multiplicadores 1:5. El argumento: "Los ricos pagaron más para que yo tuviera acceso a X" es poderoso y verificable.',
+    factor: '1:5'
+  }
+},
+{
+  id:10,
+  titulo:'«Va contra la familia y los valores»',
+  desc:'En sectores religiosos y conservadores se instaló el miedo a la llamada "ideología de género", ataques a la familia tradicional y destrucción de valores culturales.',
+
+  resumen: {
+    audiencias: 'Comunidades evangélicas y carismáticas, sectores católicos conservadores, familias de estratos medios con identidad religiosa fuerte, zonas del Pacífico, el Eje Cafetero y regiones con alta densidad de iglesias pentecostales.',
+    etarios: 'Alta efectividad en adultos mayores de 40 años con identidad religiosa activa. También en padres de familia de todas las edades con hijos en edad escolar preocupados por el contenido curricular. Menor impacto en jóvenes urbanos secularizados.',
+  },
+
+  funciono: [
+    { titulo:'Comunidades evangélicas y pentecostales organizadas', desc:'Las iglesias funcionaron como redes de comunicación altamente organizadas. El pastor que predica el miedo desde el púlpito llega a toda la congregación simultáneamente.' },
+    { titulo:'Padres con hijos en edad escolar', desc:'El miedo a que el currículo escolar "adoctrinara" a sus hijos en valores contrarios a los suyos fue especialmente efectivo en familias con hijos pequeños.' },
+    { titulo:'Regiones con alta identidad cultural tradicional', desc:'En zonas donde la identidad comunitaria está fuertemente ligada a valores religiosos y familiares conservadores, el miedo a su "destrucción" tocaba la identidad misma.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Jóvenes urbanos con valores plurales', desc:'Para las generaciones que crecieron con diversidad como norma social, el miedo a la "ideología de género" era incomprensible o directamente rechazado.' },
+    { titulo:'Mujeres con experiencia de violencia doméstica', desc:'Para quienes vivieron en carne propia la violencia intrafamiliar, los valores "familiares" que prometían proteger eran el contexto de su sufrimiento, no su refugio.' },
+    { titulo:'Comunidades LGBTQ+ y sus familias', desc:'Para estas comunidades y sus familiares directos, el miedo era irrelevante — o activamente opuesto a sus intereses y a la posibilidad de vivir con dignidad.' },
+  ],
+
+  diferencias: [
+    { titulo:'Red religiosa organizada vs. ciudadano sin red equivalente', razon:'Las iglesias son redes de comunicación altamente eficientes. No hay contrapartida secular equivalente que llegue con la misma frecuencia e intensidad al mismo grupo.' },
+    { titulo:'Identidad amenazada vs. identidad en expansión', razon:'Quienes sienten su identidad cultural como algo que puede ser destruido por el gobierno procesan el miedo existencialmente. Quienes viven en entorno plural no tienen esa amenaza.' },
+    { titulo:'Familia como refugio vs. familia como espacio de violencia', razon:'Para quienes la familia tradicional fue su protección, el miedo a su amenaza fue real. Para quienes sufrieron violencia en ese mismo espacio, la narrativa sonaba a defensa del contexto de su dolor.' },
+  ],
+
+  logros: [
+    { num:'Logro 19', titulo:'Libertad religiosa plena — ninguna iglesia intervenida', desc:'Todas las comunidades de fe ejercieron su culto libremente. Ningún líder religioso fue perseguido. Los templos siguieron abiertos.' },
+    { num:'Logro 20', titulo:'Protección a todas las familias colombianas', desc:'Los programas sociales llegaron a familias en todas sus formas — nucleares, monoparentales, ampliadas. La diversidad familiar fue reconocida, no atacada.' },
+    { num:'Logro 21', titulo:'Currículo escolar sin adoctrinamiento ideológico', desc:'Los padres mantuvieron sus derechos sobre la educación de sus hijos. El currículo no fue transformado en herramienta de adoctrinamiento.' },
+    { num:'Logro 22', titulo:'Subsidios sin condición ideológica', desc:'Las transferencias y subsidios llegaron a todas las familias elegibles sin importar su orientación religiosa o política.' },
+    { num:'Logro 20', titulo:'Diálogo sostenido con líderes religiosos', desc:'El gobierno mantuvo canales de diálogo con representantes de las principales comunidades de fe. No hubo confrontación institucional con las iglesias.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Las comunidades religiosas que votaron por miedo cultural son las más difíciles de convertir porque el miedo era identitario, no racional. La estrategia es testimonial: pastores y líderes de fe que pueden decir "mi iglesia siguió abierta, mi familia sigue siendo mía" tienen más credibilidad que cualquier dato.',
+    multiplicadores: 'Las mujeres sobrevivientes de violencia intrafamiliar y los jóvenes de familias religiosas con visión plural son multiplicadores 1:4. Su capacidad de hablar desde adentro de la comunidad — sin ser vistos como externos — les da credibilidad única.',
+    factor: '1:4'
+  }
+},
+{
+  id:11,
+  titulo:'«Habrá inestabilidad institucional y caos»',
+  desc:'Se instaló la imagen de un gobierno improvisado que no respetaría los poderes del Estado y generaría caos político permanente, usando episodios de su alcaldía en Bogotá.',
+
+  resumen: {
+    audiencias: 'Empresarios con necesidad de predictibilidad jurídica, funcionarios públicos, abogados e inversionistas, sectores académicos y medios de comunicación, clase política tradicional de todos los partidos.',
+    etarios: 'Alta efectividad en adultos de 45-65 años con trayectoria institucional — quienes habían construido carreras, contratos o patrimonios dentro del sistema existente. Menor impacto en jóvenes con menor inversión en las instituciones vigentes.',
+  },
+
+  funciono: [
+    { titulo:'Empresarios con contratos estatales activos', desc:'Para quienes tenían contratos con el Estado o dependían de reglas claras para planear inversión, la narrativa de "caos" tenía implicaciones financieras directas.' },
+    { titulo:'Funcionarios de carrera administrativa', desc:'Los empleados públicos con estabilidad laboral temían los cambios institucionales que pudieran alterar su posición dentro del Estado.' },
+    { titulo:'Clase política de oposición con interés en la narrativa', desc:'Para los partidos opositores, instalar la idea de "caos" era electoralmente conveniente — motivaba a sus bases y desestimulaba el voto por el Cambio.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Sectores excluidos del Estado y sus beneficios', desc:'Para quienes nunca habían tenido acceso real a la institucionalidad — sin contratos, sin carrera pública, sin justicia efectiva — el miedo al "caos institucional" era irrelevante.' },
+    { titulo:'Organizaciones sociales acostumbradas al conflicto con el Estado', desc:'Para quienes habían pasado décadas enfrentando al Estado por sus derechos, la narrativa de "defender las instituciones" sonaba a defender el sistema que los oprimía.' },
+    { titulo:'Jóvenes con desconfianza generalizada en la política', desc:'Si todas las instituciones generaban desconfianza de base, la narrativa de "defender" esas mismas instituciones del "caos" no encontraba punto de anclaje.' },
+  ],
+
+  diferencias: [
+    { titulo:'Dentro del sistema vs. fuera del sistema', razon:'El miedo al caos institucional es directamente proporcional a la inclusión en el sistema existente. Quienes están dentro tienen algo que perder. Quienes están fuera no.' },
+    { titulo:'Experiencia de la alcaldía de Bogotá vs. sin referente', razon:'La narrativa usó episodios de la alcaldía de Petro en Bogotá como "prueba" de improvisación. Quienes conocían esos episodios los procesaron como evidencia. Quienes no, rechazaron la narrativa.' },
+    { titulo:'Acceso a medios de calidad vs. medios de nicho', razon:'La narrativa del "caos" vivió en medios serios y especializados. Donde el acceso a esos medios era menor, el miedo no llegó con la misma intensidad.' },
+  ],
+
+  logros: [
+    { num:'Logro 43', titulo:'Instituciones democráticas operando normalmente', desc:'El Congreso legisló, la Corte falló, la Fiscalía investigó, la Contraloría controló. Cuatro años de funcionamiento normal del Estado.' },
+    { num:'Logro 44', titulo:'Oposición libre y activa', desc:'Los partidos de oposición operaron con plena libertad. Ganaron gobernaciones y alcaldías en 2023. Ningún líder opositor fue perseguido.' },
+    { num:'Logro 45', titulo:'Sin estados de excepción abusivos', desc:'El gobierno no usó estados de emergencia para saltarse el Congreso ni para concentrar poder. Todo por la vía institucional normal.' },
+    { num:'Logro 09', titulo:'Presupuesto nacional aprobado en el Congreso', desc:'Los presupuestos generales de la nación se aprobaron con los debates y controles constitucionales de rigor.' },
+    { num:'Logro 10', titulo:'Corte Constitucional con plena autonomía', desc:'La Corte tumbó artículos de reformas del gobierno. El gobierno acató todas las decisiones judiciales. El Estado de derecho funcionó.' },
+  ],
+
+  conclusion: {
+    convertibles: 'El empresario o funcionario que votó por miedo al caos puede ser convertido con una pregunta concreta: "¿Qué institución dejó de funcionar?" La respuesta es ninguna. Cuatro años después, el sistema opera. El "caos" fue la narrativa — la estabilidad fue la realidad.',
+    multiplicadores: 'Las organizaciones sociales que siempre estuvieron fuera del sistema y que ahora encontraron interlocución son multiplicadores 1:5. Su testimonio de que el Estado los escuchó por primera vez contrasta con la narrativa del caos institucional.',
+    factor: '1:5'
+  }
+},
+{
+  id:12,
+  titulo:'«Tendrá cercanía con grupos armados»',
+  desc:'Se insinuó complicidad ideológica con guerrillas, debilidad ante el crimen organizado y disposición a hacer concesiones que comprometieran la seguridad nacional.',
+
+  resumen: {
+    audiencias: 'Familias de militares y policías, víctimas del conflicto armado con actores de izquierda, empresarios de zonas con presencia guerrillera, comunidades directamente afectadas por grupos armados, y sectores con narrativa de seguridad como valor primario.',
+    etarios: 'Alta efectividad en adultos de 40-70 años con experiencia directa del conflicto armado. Variada en jóvenes: alta en zonas de conflicto activo, baja en zonas urbanas con baja exposición al conflicto.',
+  },
+
+  funciono: [
+    { titulo:'Familias de militares y víctimas de la guerrilla', desc:'El pasado M-19 más la Paz Total crearon una narrativa de "complicidad" que en familias directamente afectadas por la guerrilla era recibida como traición.' },
+    { titulo:'Empresarios de zonas con extorsión y presencia armada', desc:'Para quienes pagaban vacunas o vivían bajo amenaza de grupos armados, cualquier señal de "negociación" con esos grupos era una amenaza a su seguridad.' },
+    { titulo:'Sectores con narrativa dura de seguridad como único valor', desc:'Para quienes el único lenguaje político válido era la derrota militar del enemigo, cualquier diálogo era "rendición".' },
+  ],
+
+  noFunciono: [
+    { titulo:'Comunidades en zonas de conflicto que quieren paz', desc:'Para quienes vivían entre los grupos armados y querían que sus hijos no fueran reclutados, la Paz Total era la única esperanza concreta.' },
+    { titulo:'Víctimas del paramilitarismo y del Estado', desc:'Para quienes sufrieron más del Estado y los paramilitares que de la guerrilla, la narrativa de "complicidad con grupos armados" no tocaba su miedo real.' },
+    { titulo:'Jóvenes sin experiencia directa del conflicto en zonas urbanas', desc:'Sin vivencia personal del conflicto, la narrativa era abstracta y menos efectiva que las narrativas económicas que sí tocaban su realidad cotidiana.' },
+  ],
+
+  diferencias: [
+    { titulo:'Víctima de guerrilla vs. víctima de Estado/paramilitares', razon:'El miedo fue intenso para quienes la guerrilla fue el victimario principal. Para quienes el victimario fue el Estado o los paramilitares, la narrativa de "cercanía con guerrilla" no era su miedo dominante.' },
+    { titulo:'Paz como traición vs. paz como única salida', razon:'Para quienes la seguridad solo se concibe como victoria militar, el diálogo siempre es traición. Para quienes vivieron décadas de guerra sin solución, el diálogo es la única racionalidad.' },
+    { titulo:'Zona urbana protegida vs. zona rural en conflicto', razon:'Paradójicamente, el miedo fue más intenso en zonas urbanas alejadas del conflicto. En zonas rurales activas, donde el conflicto era real, la Paz Total tenía más apoyo.' },
+  ],
+
+  logros: [
+    { num:'Logro 42', titulo:'Paz Total — diálogos con condiciones', desc:'El proceso de Paz Total no es rendición — exige sometimiento a la justicia. Es la única alternativa documentada en el mundo para resolver conflictos armados prolongados.' },
+    { num:'Logro 08', titulo:'Fuerza pública con presupuesto fortalecido', desc:'El presupuesto de defensa no se redujo. Las Fuerzas Militares y la Policía mantuvieron capacidad operacional plena.' },
+    { num:'Logro 09', titulo:'Operaciones de seguridad continuaron', desc:'Las capturas, operaciones militares y acciones policiales contra el crimen organizado continuaron durante el gobierno del Cambio.' },
+    { num:'Logro 10', titulo:'Sometimiento a la justicia como condición', desc:'Los procesos de negociación tienen como condición el sometimiento a la justicia. No hay impunidad garantizada sino proceso con condiciones.' },
+    { num:'Logro 45', titulo:'Protección a líderes amenazados por grupos armados', desc:'Se crearon mecanismos específicos de protección para líderes sociales amenazados — precisamente por grupos armados.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Las familias de militares y víctimas de la guerrilla son las más difíciles de convertir — el dolor es real y la narrativa tocó una herida verdadera. La estrategia es empezar por reconocer el dolor, no por defender la política. Luego preguntar: "¿Colombia tiene más o menos violencia que hace cuatro años?"',
+    multiplicadores: 'Las comunidades rurales en zonas de conflicto que experimentaron descensos en la violencia son multiplicadores 1:8. Su testimonio — "a mi vereda llegó la paz" o "mis hijos no fueron reclutados" — tiene una credibilidad que ningún dato estadístico puede reemplazar.',
+    factor: '1:8'
+  }
+},
+{
+  id:13,
+  titulo:'«El castrochavismo tomará el poder»',
+  desc:'Narrativa histórica que mezclaba en un solo concepto izquierda, guerrilla, comunismo, Venezuela y Cuba. Activó el miedo ideológico más profundo instalado en Colombia durante décadas de guerra fría y conflicto armado.',
+
+  resumen: {
+    audiencias: 'Clases medias con anticomunismo arraigado, generaciones que vivieron la guerra fría y el conflicto armado interno, sectores empresariales con narrativa ideológica anticomunista, y medios de comunicación con tradición editorial conservadora.',
+    etarios: 'Máxima efectividad en adultos mayores de 55 años con memoria de la guerra fría, Cuba de los 60, Allende, Venezuela de Chávez. Progresivamente menor en generaciones jóvenes que no tienen referente emocional de ese período.',
+  },
+
+  funciono: [
+    { titulo:'Generaciones con memoria de la guerra fría', desc:'Para quienes crecieron con el comunismo como amenaza existencial real — Cuba, Nicaragua, la URSS — el concepto de "castrochavismo" activaba un miedo instalado profundamente.' },
+    { titulo:'Clases medias con anticomunismo como identidad', desc:'Para sectores donde el anticomunismo era parte de la identidad cultural, política y familiar, cualquier candidato de izquierda activaba automáticamente el miedo.' },
+    { titulo:'Medios con tradición editorial conservadora', desc:'Los editoriales de medios tradicionales con línea anticomunista amplificaron la narrativa durante meses, dandole legitimidad periodística al concepto.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Generaciones jóvenes sin referente emocional', desc:'Para quienes el comunismo era un capítulo de libro de historia — no una amenaza vivida —el concepto de "castrochavismo" sonaba como retórica vieja sin potencia emocional.' },
+    { titulo:'Sectores con experiencia directa de la violencia estatal', desc:'Para quienes el mayor miedo no era el comunismo sino el paramilitarismo, la violencia policial o el Estado ausente, la narrativa del "castrochavismo" era irrelevante.' },
+    { titulo:'Clases populares con referentes concretos de inequidad', desc:'Para quienes la injusticia diaria era el marco de referencia dominante, el debate ideológico abstracto de "castrochavismo" no conectaba con su realidad cotidiana.' },
+  ],
+
+  diferencias: [
+    { titulo:'Memoria viva vs. historia abstracta', razon:'El "castrochavismo" es una narrativa que requiere memoria emocional para funcionar. Sin esa memoria, es un sonido sin significado. La efectividad decreció exactamente en función de la edad.' },
+    { titulo:'Marco ideológico anticomunista vs. pragmatismo cotidiano', razon:'Quienes procesaban la política desde marcos ideológicos instalados respondieron al estímulo. Quienes la procesaban pragmáticamente — ¿qué me conviene a mí? — lo rechazaron.' },
+    { titulo:'Medios tradicionales vs. medios digitales alternativos', razon:'La narrativa vivió en medios tradicionales. Los medios digitales alternativos — especialmente los consumidos por jóvenes — la desarmaban con análisis y humor.' },
+  ],
+
+  logros: [
+    { num:'Logro 43', titulo:'Sistema pluripartidista intacto', desc:'Colombia tiene oposición activa, 15 partidos con representación, prensa libre y un Congreso donde el gobierno no tiene mayoría. Eso no es castrochavismo.' },
+    { num:'Logro 44', titulo:'Política exterior pragmática — con todos', desc:'Colombia negoció con EE.UU., Europa, China y Venezuela. La política exterior fue pragmática, no ideológica ni de alineamiento con Cuba.' },
+    { num:'Logro 30', titulo:'Economía de mercado preservada', desc:'No se estatizó la economía. Los precios los fija el mercado. Los bancos privados siguen siendo privados. El modelo económico no fue transformado en socialismo de Estado.' },
+    { num:'Logro 45', titulo:'Libertad de prensa y pluralismo mediático', desc:'Los medios críticos al gobierno operaron con plena libertad. No hubo cierre de medios ni periodistas encarcelados. Todo lo contrario al modelo cubano.' },
+    { num:'Logro 34', titulo:'Acuerdos comerciales y apertura económica', desc:'Colombia mantuvo y fortaleció acuerdos comerciales con diferentes países. La apertura económica no fue revertida ni saboteada.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Los adultos mayores con memoria anticomunista son difíciles de convertir ideológicamente — pero pueden ser neutralizados con preguntas concretas: "¿Puede comprar lo que quiere? ¿Puede votar? ¿Hay un solo partido? No. Eso no es Cuba." La evidencia concreta de pluralismo visible desactiva el miedo mejor que el debate ideológico.',
+    multiplicadores: 'Los jóvenes que nunca tuvieron ese miedo son multiplicadores 1:6 con sus padres y abuelos. La conversación intergeneracional — el hijo o nieto explicando con respeto — tiene más efectividad que cualquier debate político formal.',
+    factor: '1:6'
+  }
+},
+{
+  id:14,
+  titulo:'«Petro genera odio y división»',
+  desc:'Se construyó sistemáticamente la imagen de un líder que confronta permanentemente, polariza clases sociales y genera resentimiento. Un "peligroso" para la cohesión social colombiana.',
+
+  resumen: {
+    audiencias: 'Clases medias con aversión a la confrontación política, empresarios y gremios económicos, generaciones con valores de armonía social por encima del conflicto, medios de comunicación con narrativa de "moderación" y "centro".',
+    etarios: 'Alta efectividad en adultos de 40-60 años con estabilidad económica que valoraban la paz social por encima del cambio. Menor impacto en jóvenes con menor aversión a la confrontación política y mayor tolerancia a la radicalidad discursiva.',
+  },
+
+  funciono: [
+    { titulo:'Clases medias con aversión cultural a la confrontación', desc:'En sectores donde la política se valora como espacio de consenso y moderación, el estilo discursivo confrontacional de Petro activaba incomodidad más que análisis.' },
+    { titulo:'Empresarios con interés en el "statu quo armónico"', desc:'Para quienes la conflictividad social amenazaba directamente sus negocios — huelgas, protestas, movilizaciones — la imagen de Petro "generador de conflicto" era un riesgo empresarial.' },
+    { titulo:'Medios que equiparaban confrontación con violencia', desc:'La ecuación "confrontación política = violencia social" fue construida mediáticamente para hacer que el estilo discursivo de Petro pareciera una amenaza a la convivencia.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Sectores con largo historial de conflicto sin resolución', desc:'Para quienes el "orden armónico" prometido había sido durante décadas el orden de su exclusión y su sufrimiento, la confrontación política era bienvenida — no temida.' },
+    { titulo:'Movimientos sociales acostumbrados a la lucha', desc:'Para organizaciones que llevaban décadas de movilización sin que los llamados a la moderación hubieran resuelto sus demandas, la confrontación era la única herramienta que habían conocido.' },
+    { titulo:'Jóvenes del estallido social con rabia política acumulada', desc:'La generación del Paro Nacional de 2021 había procesado su rabia política activamente. Para ellos, un candidato que "generaba división" era exactamente lo que estaban buscando.' },
+  ],
+
+  diferencias: [
+    { titulo:'Armonía como valor vs. justicia como valor', razon:'Quienes privilegiaban la armonía social sobre la justicia vieron la confrontación como destructiva. Quienes privilegiaban la justicia sobre la armonía la vieron como necesaria.' },
+    { titulo:'Estabilidad que protege vs. estabilidad que oprime', razon:'Para quienes el orden existente los protegía, perturbarlo era amenaza. Para quienes el orden existente los oprimía, perturbarlo era liberación.' },
+    { titulo:'Discurso como amenaza vs. discurso como diagnóstico', razon:'Quienes procesaban el discurso de Petro como amenaza activa lo rechazaban. Quienes lo procesaban como diagnóstico certero de injusticias reales lo celebraban.' },
+  ],
+
+  logros: [
+    { num:'Logro 42', titulo:'Diálogo con todos los sectores — comisiones de concertación', desc:'El gobierno creó espacios formales de concertación con empresarios, sindicatos, academia y sociedad civil. El diálogo fue herramienta de gobierno.' },
+    { num:'Logro 43', titulo:'Oposición política libre y activa', desc:'Los partidos opositores operaron con plena libertad. Ningún líder opositor fue perseguido por sus posiciones. La confrontación política fue democrática.' },
+    { num:'Logro 44', titulo:'Pactos multiactor para las reformas', desc:'Se firmaron acuerdos con múltiples actores —gremios, organizaciones sociales y gobierno— para discutir las reformas más importantes.' },
+    { num:'Logro 30', titulo:'Reuniones regulares con sector privado', desc:'El gobierno mantuvo reuniones con la ANDI, Fenalco y SAC para discutir las reformas. El diálogo económico fue sostenido, no el "odio a las empresas" que prometía la narrativa.' },
+    { num:'Logro 45', titulo:'Paz Total — reconciliación, no venganza', desc:'El proceso de Paz Total no buscó venganza contra actores del conflicto ni contra líderes políticos. El enfoque fue la reconciliación con justicia.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Las clases medias que votaron por aversión al "conflicto" son convertibles mostrando que el conflicto social en Colombia no aumentó por el discurso de Petro — las causas estructurales de la inequidad que él nombraba ya existían antes y siguen existiendo. Nombrar el problema no lo crea.',
+    multiplicadores: 'Los jóvenes del estallido social — multiplicadores 1:7 — que vivieron que la confrontación fue necesaria para que los escucharan son los más efectivos para hablar con adultos que le temían al conflicto. Su testimonio muestra que el miedo al "caos" era miedo al cambio, no a la violencia.',
+    factor: '1:7'
+  }
+},
+{
+  id:15,
+  titulo:'«El cambio traerá caos — mejor lo malo conocido»',
+  desc:'La narrativa final y más transversal: activar el miedo al cambio mismo. No defensa del gobierno anterior — solo siembra de incertidumbre sobre cualquier alternativa. El miedo como último recurso conservador.',
+
+  resumen: {
+    audiencias: 'Transversal a casi todas las audiencias anteriores como capa final de activación. Especialmente efectiva en quienes ya tenían alguno de los miedos anteriores instalados y necesitaban el argumento del "riesgo" como justificación para votar por la continuidad.',
+    etarios: 'Altamente efectiva en adultos mayores de 55 años con alta aversión al riesgo y baja tolerancia a la incertidumbre. Moderadamente efectiva en clases medias con algo que perder. Prácticamente nula en jóvenes sin opciones en el status quo.',
+  },
+
+  funciono: [
+    { titulo:'Personas con alta aversión al riesgo y algo que perder', desc:'La narrativa del "riesgo del cambio" funciona exactamente en proporción a lo que se tiene que perder y la aversión individual al riesgo. Fue el argumento de cierre para muchos indecisos.' },
+    { titulo:'Quienes no experimentaron personalmente el fracaso del status quo', desc:'Para quienes el sistema existente les había funcionado razonablemente bien —con trabajo estable, salud aceptable, educación para sus hijos— el riesgo de cambiarlo era real.' },
+    { titulo:'Votantes de última hora paralizados por la incertidumbre', desc:'Para quienes llegaron indecisos al día de la votación, "mejor lo malo conocido" fue el argumento de desempate que los llevó a votar por la continuidad.' },
+  ],
+
+  noFunciono: [
+    { titulo:'Quienes no tenían nada que perder con el status quo', desc:'Para quienes el sistema existente era la fuente de su exclusión, su pobreza y su falta de oportunidades, el "riesgo del cambio" era irracional — ya estaban en el peor escenario.' },
+    { titulo:'Jóvenes sin futuro en el sistema vigente', desc:'Para la generación que no conseguía empleo digno, no accedía a vivienda, no podía pagar la universidad, el status quo no era "lo malo conocido" — era el enemigo activo de su futuro.' },
+    { titulo:'Comunidades con décadas de abandono estatal', desc:'Para quienes el Estado existente jamás había llegado con servicios, derechos o inversión, la promesa de "proteger lo que existe" era una burla. Lo que existía para ellos era el abandono.' },
+  ],
+
+  diferencias: [
+    { titulo:'Estabilidad que beneficia vs. estabilidad que excluye', razon:'La paradoja central: el "orden conocido" era estable para quienes se beneficiaban de él y era statu quo de exclusión para quienes el sistema jamás incluyó. El mismo "orden" generaba efectos opuestos.' },
+    { titulo:'Racionalidad de la pérdida vs. racionalidad de la oportunidad', razon:'La teoría prospectiva muestra que el miedo a perder es más poderoso que la esperanza de ganar. Para quienes tenían algo, perder era más temido que ganar era deseado. Para quienes no tenían nada, la ecuación se invertía.' },
+    { titulo:'Incertidumbre como amenaza vs. certeza como inaceptable', razon:'Para quienes la certeza del status quo era tolerable (con sus defectos), la incertidumbre del cambio era la amenaza. Para quienes la certeza del status quo era inaceptable, la incertidumbre del cambio era preferible a cualquier precio.' },
+  ],
+
+  logros: [
+    { num:'Logro 01', titulo:'Salario mínimo con mayor incremento real histórico', desc:'El cambio trajo el mayor incremento real del salario mínimo en décadas. No fue caos — fue más plata en el bolsillo de los que menos tenían.' },
+    { num:'Logro 11', titulo:'Reforma pensional — millones incluidos por primera vez', desc:'El cambio incluyó en el sistema pensional a millones que el status quo excluía estructuralmente. No fue destrucción — fue ampliación.' },
+    { num:'Logro 15', titulo:'Universidad pública gratuita expandida', desc:'El cambio abrió las puertas de la universidad a jóvenes que el status quo mantenía cerradas por razones económicas. No fue caos — fue acceso.' },
+    { num:'Logro 22', titulo:'Más familias con subsidios y transferencias', desc:'El cambio redistribuyó recursos hacia quienes más los necesitaban. No fue desorden — fue reorientación de prioridades hacia la mayoría.' },
+    { num:'Logro 42', titulo:'Colombia más cerca de la paz que en décadas', desc:'El cambio apostó por la vida sobre la guerra. Los diálogos de Paz Total avanzaron donde décadas de "orden conocido" habían fallado.' },
+  ],
+
+  conclusion: {
+    convertibles: 'Esta es la narrativa más poderosa para trabajar en 2026 porque el tiempo la desmintió sola. Las personas que votaron por "lo malo conocido" vivieron cuatro años del Cambio y pueden comparar. La conversación empieza por preguntar: "¿Cuál fue el caos que prometían? ¿Ocurrió?" Y luego: "¿Qué cambió para bien en su vida?"',
+    multiplicadores: 'Los jóvenes que ahora están en universidades gratuitas, los campesinos con título de tierra, los trabajadores con salario más alto — multiplicadores 1:10 — son el argumento más poderoso. No hablan de política: hablan de su vida. Y eso nadie puede refutarlo.',
+    factor: '1:10'
+  }
+}
+];
+
+// ══════════════════════════════════════════════════
+// ESTADO
+// ══════════════════════════════════════════════════
+let miedoActivo = null;
+let bloqueAbierto = null;
+
+// ══════════════════════════════════════════════════
+// RENDER SELECTOR
+// ══════════════════════════════════════════════════
+function renderSelector() {
+  const grid = document.getElementById('miedosGrid');
+  grid.innerHTML = MIEDOS.map(m => `
+    <div class="miedo-btn ${miedoActivo && miedoActivo.id === m.id ? 'activo' : ''}"
+         onclick="seleccionarMiedo(${m.id})">
+      <div class="miedo-n">Miedo #${m.id}</div>
+      <div class="miedo-t">${m.titulo.replace(/«|»/g,'').substring(0,40)}${m.titulo.length > 40 ? '…' : ''}</div>
+    </div>
+  `).join('');
+}
+
+// ══════════════════════════════════════════════════
+// SELECCIONAR MIEDO
+// ══════════════════════════════════════════════════
+function seleccionarMiedo(id) {
+  miedoActivo = MIEDOS.find(m => m.id === id);
+  bloqueAbierto = null;
+  renderSelector();
+  renderPanel();
+  setTimeout(() => {
+    document.getElementById('panel').scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 100);
+}
+
+// ══════════════════════════════════════════════════
+// TOGGLE BLOQUE
+// ══════════════════════════════════════════════════
+function toggleBloque(id) {
+  bloqueAbierto = bloqueAbierto === id ? null : id;
+  renderBloques();
+}
+
+// ══════════════════════════════════════════════════
+// RENDER PANEL
+// ══════════════════════════════════════════════════
+function renderPanel() {
+  const panel = document.getElementById('panel');
+  if (!miedoActivo) {
+    panel.innerHTML = `
+      <div class="placeholder">
+        <div class="placeholder-icon">⚔️</div>
+        <div class="placeholder-txt">Selecciona uno de los 15 miedos<br>para ver el análisis completo.</div>
+      </div>`;
+    return;
+  }
+  const m = miedoActivo;
+  panel.innerHTML = `
+    <div class="miedo-hero">
+      <div class="mh-eyebrow">Narrativa del Miedo #${m.id} · Campaña 2022</div>
+      <div class="mh-titulo">${m.titulo}</div>
+      <div class="mh-desc">${m.desc}</div>
+    </div>
+    <div id="bloques"></div>
+  `;
+  renderBloques();
+}
+
+function renderBloques() {
+  if (!miedoActivo) return;
+  const m = miedoActivo;
+  const cont = document.getElementById('bloques');
+  cont.innerHTML = [
+    renderBloque('resumen', '📊', 'Resumen ejecutivo — Audiencias y grupos etarios', renderResumen(m)),
+    renderBloque('funciono', '🎯', '¿Para quiénes funcionó y por qué falló para otros?', renderFunciono(m)),
+    renderBloque('diferencias', '⚖️', '3 diferencias que explican el resultado', renderDiferencias(m)),
+    renderBloque('logros', '✅', '5 logros que desmientan este miedo', renderLogros(m)),
+    renderBloque('conclusion', '🔮', 'Conclusión · Conversión electoral 2026', renderConclusion(m)),
+  ].join('');
+}
+
+function renderBloque(id, icon, titulo, contenido) {
+  const abierto = bloqueAbierto === id;
+  return `
+  <div class="bloque ${abierto ? 'open' : ''}" id="bloque-${id}">
+    <div class="bloque-head" onclick="toggleBloque('${id}')">
+      <div class="bloque-icon">${icon}</div>
+      <div class="bloque-titulo">${titulo}</div>
+      <div class="bloque-chevron">▾</div>
+    </div>
+    ${abierto ? `<div class="bloque-body">${contenido}</div>` : ''}
+  </div>`;
+}
+
+// ══ RESUMEN EJECUTIVO ══
+function renderResumen(m) {
+  return `
+  <div class="re-grid">
+    <div class="re-card impacto">
+      <div class="re-label r">🎯 Audiencias objetivo</div>
+      <div class="re-txt">${m.resumen.audiencias}</div>
+    </div>
+    <div class="re-card etario">
+      <div class="re-label p">👥 Grupos etarios</div>
+      <div class="re-txt">${m.resumen.etarios}</div>
+    </div>
+  </div>`;
+}
+
+// ══ FUNCIONÓ / NO FUNCIONÓ ══
+function renderFunciono(m) {
+  return `
+  <div class="func-grid">
+    <div class="func-card si">
+      <div class="func-label si">🔴 Sí funcionó</div>
+      ${m.funciono.map(f => `
+        <div class="func-item">
+          <div class="func-item-t">${f.titulo}</div>
+          <div class="func-item-d">${f.desc}</div>
+        </div>`).join('')}
+    </div>
+    <div class="func-card no">
+      <div class="func-label no">🟢 No funcionó</div>
+      ${m.noFunciono.map(f => `
+        <div class="func-item">
+          <div class="func-item-t">${f.titulo}</div>
+          <div class="func-item-d">${f.desc}</div>
+        </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+// ══ 3 DIFERENCIAS ══
+function renderDiferencias(m) {
+  return `
+  <div class="dif-list">
+    ${m.diferencias.map((d, i) => `
+      <div class="dif-item">
+        <div class="dif-n">Diferencia ${i+1}</div>
+        <div class="dif-t">${d.titulo}</div>
+        <div class="dif-d">${d.razon || d.desc}</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+// ══ LOGROS ══
+function renderLogros(m) {
+  return `
+  <div class="logros-list">
+    ${m.logros.map((l, i) => `
+      <div class="logro">
+        <div class="logro-n">${l.num} · Logro ${i+1} de 5</div>
+        <div class="logro-t">${l.titulo}</div>
+        <div class="logro-d">${l.desc}</div>
+      </div>`).join('')}
+  </div>`;
+}
+
+// ══ CONCLUSIÓN 2026 ══
+function renderConclusion(m) {
+  return `
+  <div class="concl">
+    <div class="concl-label">🔄 Convertibles 2026</div>
+    <div class="concl-txt">${m.conclusion.convertibles}</div>
+  </div>
+  <div class="factor">
+    <div class="factor-label">✨ Factor multiplicador</div>
+    <div class="factor-num">${m.conclusion.factor}</div>
+    <div class="factor-txt">${m.conclusion.multiplicadores}</div>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════
+renderSelector();
+renderPanel();
+</script>
+</body>
+</html>
